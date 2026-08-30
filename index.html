@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonus Galaksi</title>
+  <meta name="description" content="En prestijli ödüller ve kampanyalar — BonusGalaksi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="stars"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <button class="menu-toggle" id="open-menu" type="button" aria-label="Menü">
+          <span class="material-symbols-outlined ms-fill">menu</span>
+        </button>
+        <button class="brand" data-page="sponsorlar" type="button">
+          <span class="brand-mark"><img src="assets/mark.png" alt=""></span>
+          <span class="brand-name">BONUS GALAKSİ</span>
+        </button>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-ghost" data-auth="login" type="button">Giriş</button>
+        <button class="btn btn-primary" data-auth="register" type="button">Kayıt Ol</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-backdrop" id="nav-backdrop"></div>
+
+  <div class="wrap">
+    <section class="hero" id="home-hero">
+      <div>
+        <h1>Bonuslar bir galakside.</h1>
+        <p>En prestijli ödüller, özel fırsatlar ve affiliate içgörüleri için sonsuz uzayda yolculuğa çıkın. Sadece elit oyuncular için tasarlanmış yüksek kontrastlı evreni keşfedin.</p>
+        <div class="chips">
+          <a class="chip glass cyan" data-tg="ana" href="https://t.me/" target="_blank" rel="noopener"><span class="material-symbols-outlined">send</span> Ana Kanal</a>
+          <a class="chip glass cyan" data-tg="sohbet" href="https://t.me/" target="_blank" rel="noopener"><span class="material-symbols-outlined">forum</span> Sohbet</a>
+          <a class="chip glass green" data-tg="oran" href="https://t.me/" target="_blank" rel="noopener"><span class="material-symbols-outlined">trending_up</span> Özel Oran</a>
+          <a class="chip glass purple" data-tg="etkinlik" href="https://t.me/" target="_blank" rel="noopener"><span class="material-symbols-outlined">local_activity</span> Etkinlik</a>
+        </div>
+      </div>
+      <div class="tombala-widget glass">
+        <div class="tombala-ico"><span class="material-symbols-outlined ms-fill">casino</span></div>
+        <h3>Canlı Tombala</h3>
+        <p>Hemen katıl, galaktik büyük ikramiyeyi yakala.</p>
+        <button class="btn btn-line" data-page="tombala" type="button">Oyuna Gir</button>
+      </div>
+    </section>
+
+    <div class="tabs-wrap" id="nav-wrap">
+      <div class="nav hide-scroll" id="nav"></div>
+    </div>
+
+    <div id="page-sponsorlar" class="page is-on">
+      <h2 class="section-title"><span class="material-symbols-outlined ms">stars</span> Ana Sponsorlar</h2>
+      <div class="sponsor-grid" id="sponsor-grid"></div>
+      <div class="banners" id="banner-grid"></div>
+    </div>
+
+    <div id="page-category" class="page">
+      <div class="page-head">
+        <h2 id="cat-title">Kampanyalar</h2>
+        <p id="cat-desc"></p>
+      </div>
+      <div class="filters hide-scroll" id="loss-filters" hidden></div>
+      <div class="campaign-grid" id="cat-grid"></div>
+    </div>
+
+    <div id="page-events" class="page">
+      <div class="page-head">
+        <h2>Galaktik Etkinlikler</h2>
+        <p>Haftalık özel turnuvalar ve tombala çekilişleri ile kazancınızı katlayın.</p>
+      </div>
+      <div class="events-layout">
+        <div>
+          <div id="events-live"></div>
+          <div class="upcoming-card glass">
+            <h3>Gelecek / Tamamlanan</h3>
+            <div id="events-done"></div>
+          </div>
+        </div>
+        <div id="events-bingo-slot"></div>
+      </div>
+    </div>
+
+    <div id="page-tombala" class="page">
+      <div class="page-head" style="text-align:center">
+        <h2>Kozmik Tombala</h2>
+        <p>Kartını doldur, galaktik ödülü kazan.</p>
+      </div>
+      <div id="tombala-slot">
+        <div class="bingo-board glass" id="tombala-board">
+          <div class="bingo-head">
+            <div>
+              <h2>Kozmik Tombala <span class="material-symbols-outlined ms-fill" style="color:var(--primary);vertical-align:middle">casino</span></h2>
+              <p>Kartını doldur, galaktik ödülü kazan.</p>
+            </div>
+          </div>
+          <div class="bingo-grid" id="tombala-grid"></div>
+          <div class="bingo-meta">
+            <div><span>Çinko 1</span><span style="color:var(--primary)">100 ₺</span></div>
+            <div><span>Tombala</span><span style="color:var(--secondary)">2.500 ₺</span></div>
+          </div>
+          <div class="bingo-tools">
+            <button class="btn btn-soft" id="tombala-reset" type="button">Yeni Kart</button>
+            <button class="btn btn-line btn-block" id="tombala-draw" type="button">Sayı Çek</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="page-aff" class="page">
+      <div class="auth-grid">
+        <div class="form-card glass">
+          <span class="material-symbols-outlined rocket ms-fill">rocket_launch</span>
+          <h2>Hızlı Aff Geçişi</h2>
+          <p class="lead">Hesabını BonusGalaksi sponsorlarına taşı.</p>
+          <form id="aff-form">
+            <label>Mevcut site</label>
+            <input name="current" required placeholder="Mevcut site">
+            <label>Kullanıcı adı</label>
+            <input name="username" required placeholder="Sitedeki kullanıcı adın">
+            <label>Telegram</label>
+            <input name="telegram" required placeholder="@kullanici">
+            <label>Yönlendirme hedefi</label>
+            <select name="target" required>
+              <option value="">Seç</option>
+              <option>Sponsor 1</option>
+              <option>Sponsor 2</option>
+            </select>
+            <label>Not</label>
+            <textarea name="note" placeholder="Varsa ek bilgi"></textarea>
+            <button class="btn-fill" type="submit">Geçişi Başlat <span class="material-symbols-outlined">arrow_forward</span></button>
+          </form>
+        </div>
+        <div class="form-card glass" id="aff-auth-card">
+          <div class="tab-line">
+            <button class="auth-tab is-active" data-mode="login" type="button">GİRİŞ YAP</button>
+            <button class="auth-tab" data-mode="register" type="button">KAYIT OL</button>
+          </div>
+          <form id="aff-auth-form">
+            <div class="auth-field" data-auth-name-wrap style="display:none">
+              <input name="name" placeholder="Kullanıcı adı">
+            </div>
+            <div class="auth-field">
+              <input name="email" type="email" required placeholder="Kullanıcı adı veya e-posta">
+            </div>
+            <div class="auth-field">
+              <input name="password" type="password" required placeholder="Şifre">
+            </div>
+            <button class="btn-fill" data-auth-submit type="submit">Giriş</button>
+          </form>
+          <div class="or">VEYA</div>
+          <button class="btn-tg" data-auth-telegram type="button">
+            <span class="material-symbols-outlined ms-fill">send</span> Telegram ile devam et
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="warn">
+      <span class="material-symbols-outlined">18_up_rating</span>
+      <p>Bu site sadece 18 yaş ve üzeri kullanıcılar içindir. Lütfen sorumlu oyun kurallarına uyunuz.</p>
+    </div>
+    <nav>
+      <a href="#" data-legal="privacy">Gizlilik Politikası</a>
+      <a href="#" data-legal="terms">Kullanım Şartları</a>
+      <a href="#" data-legal="cookies">Çerez Politikası</a>
+      <a href="#" data-legal="terms">18+ Sorumlu Oyun</a>
+    </nav>
+    <div class="copy">© <span id="copy-year">2026</span> Bonus Galaksi. Tüm hakları saklıdır.</div>
+  </footer>
+
+  <div class="overlay" id="popup-overlay">
+    <div class="sheet glass" role="dialog">
+      <div class="sheet-head">
+        <span>Öne çıkan kampanyalar</span>
+        <button class="icon-btn" data-close="popup" type="button" aria-label="Kapat">×</button>
+      </div>
+      <div class="popup-row" id="popup-grid"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="auth-overlay">
+    <div class="modal glass" role="dialog">
+      <div class="sheet-head">
+        <span data-auth-title>Giriş</span>
+        <button class="icon-btn" data-close="auth" type="button">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="tab-line">
+          <button class="auth-tab is-active" data-mode="login" type="button">GİRİŞ YAP</button>
+          <button class="auth-tab" data-mode="register" type="button">KAYIT OL</button>
+        </div>
+        <form id="auth-form">
+          <div class="auth-field" data-auth-name-wrap style="display:none">
+            <input name="name" placeholder="Kullanıcı adı">
+          </div>
+          <div class="auth-field">
+            <input name="email" type="email" required placeholder="Kullanıcı adı veya e-posta">
+          </div>
+          <div class="auth-field">
+            <input name="password" type="password" required placeholder="Şifre">
+          </div>
+          <button class="btn-fill" data-auth-submit type="submit">Giriş</button>
+        </form>
+        <div class="or">VEYA</div>
+        <button class="btn-tg" data-auth-telegram type="button">
+          <span class="material-symbols-outlined ms-fill">send</span> Telegram ile devam et
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="legal-overlay">
+    <div class="modal wide glass" role="dialog">
+      <div class="sheet-head">
+        <span id="legal-title">Yasal</span>
+        <button class="icon-btn" data-close="legal" type="button">×</button>
+      </div>
+      <div class="modal-body" id="legal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
